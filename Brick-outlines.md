@@ -39,7 +39,9 @@ A **negative value of X** in the **second pair** will make an **union**.
 A **positive value of X** in the **second pair** will make an **intersection**.
 
 # How the outlines are drawn
-To make things simple, think of the outlines as an **infinite thin line** that splits a triangle in two: the **upper half is drawn as normal** and the **bottom half is drawn as an outline**.
+The first thing to have in mind is that the outlines are not lines drawn with a thickness.
+
+To make things simple, think of them as an **infinite virtual line** that splits a triangle in two: the **upper half is drawn as normal** and the **bottom half is drawn as an outline**.
 
 ![](images/bo-mapping-1.png)
 
@@ -72,3 +74,28 @@ Take a look on how it can have disastrous effect on triangle #5:
 ![](images/bo-example-5.png) ![](images/bo-example-6.png) ![](images/bo-example-7.png)
 
 As you can see, if an union is used, all of the triangle would be drawn as an outline.
+
+# Generating the outline data
+
+From the previous examples, you may think that it is easy to select which edges needs to have outlines, which ones applies to a triangle and finally how to combine them to produce the right outlines.
+
+The truth is that it is far more complex then that. The previous examples have simple geometry and are only 2D.
+
+All of this becomes really abstract when you process lists of 3D points. 
+
+The process of determining which edges should draw an outline on a triangle is not easy.
+This is why issues and glitches occurs.
+
+# Modeling tips and examples
+### Model topology is key
+Most issues with generated outlines comes from bad model topology.
+
+Outlines are generated when the faces shared by an edge are not flat or when an edge has only one face attached (e.g. edges of a plane, should not occur in practice)
+
+Make sure that the vertices shared by two surfaces are not merged. They need to have dirrent normals.
+
+The following topology is often seen in models imported from LDraw:
+![](images/modeling-example-1.png)
+
+The bad topology has a triangle with an edge near a gap that needs an outline but it also goes through the whole model.
+Drawing an outline on this edge will produce unwated lines on both side of the gap.
