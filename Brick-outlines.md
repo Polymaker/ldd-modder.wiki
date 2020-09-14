@@ -38,7 +38,37 @@ A **negative value of X** in the **second pair** will make an **union**.
 
 A **positive value of X** in the **second pair** will make an **intersection**.
 
-# How the outlines are rendered
+# How the outlines are drawn
 To make things simple, think of the outlines as an **infinite thin line** that splits a triangle in two: the **upper half is drawn as normal** and the **bottom half is drawn as an outline**.
 
 ![](images/bo-mapping-1.png)
+
+The easiest way to understand how union and intersection works and also to understand why issues can occurs is to use an example.
+
+Let's take a look a this example model representing an L plate (2420):
+
+![](images/bo-example-1.png)
+
+The thick outlines are the border of the model where an outline needs to be drawn.
+
+The green area is (a portion of) the expected outline to be drawn.
+
+Now let's focus on the outlines for the inner corner. Triangles #1 and #6 are straight foward and so are #2 and #5.
+
+The reason we need union and intersections is when we have cases like **triangle #3**. This triangle is connected to two outlines. 
+
+![](images/bo-example-2.png) ![](images/bo-example-3.png) ![](images/bo-example-4.png)
+
+**Image #1** represents how the texture coordinates would be mapped for the two inner outlines
+
+**Image #2** shows how the outlines would be drawn on the triangle if we combined the textures by **union**
+
+**Image #2** shows how the outlines would be drawn on the triangle if we combined the textures by **intersection**
+
+By this point I'm sure you get the idea that union and intersection are crucial to properly draw outlines.
+
+Take a look on how it can have disastrous effect on triangle #5:
+
+![](images/bo-example-5.png) ![](images/bo-example-6.png) ![](images/bo-example-7.png)
+
+As you can see, if an union is used, all of the triangle would be drawn as an outline.
